@@ -1,0 +1,142 @@
+.stack-container {
+  margin: 25px 0;
+}
+
+.stack-container h3 {
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+}
+
+.stack-visualization {
+  background: #f8f9fa;
+  border: 3px solid #667eea;
+  border-radius: 12px;
+  padding: 20px;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.empty-stack {
+  text-align: center;
+  color: #9ca3af;
+  font-style: italic;
+  padding: 40px;
+  font-size: 1.1rem;
+}
+
+.stack-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stack-item {
+  background: white;
+  padding: 15px 20px;
+  border-radius: 8px;
+  border: 2px solid #d1d5db;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: all 0.3s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stack-item:first-child {
+  border-color: #667eea;
+  border-width: 3px;
+  box-shadow: 0 4px 8px rgba(102, 126, 234, 0.2);
+}
+
+.stack-index {
+  background: #667eea;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  font-size: 0.9rem;
+  min-width: 45px;
+  text-align: center;
+}
+
+.stack-value {
+  flex: 1;
+  font-family: 'Courier New', monospace;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.stack-item.true-value {
+  background: #d1fae5;
+  border-color: #10b981;
+}
+
+.stack-item.true-value .stack-index {
+  background: #10b981;
+}
+
+.stack-item.true-value .stack-value {
+  color: #065f46;
+}
+
+.stack-item.false-value {
+  background: #fee2e2;
+  border-color: #ef4444;
+}
+
+.stack-item.false-value .stack-index {
+  background: #ef4444;
+}
+
+.stack-item.false-value .stack-value {
+  color: #991b1b;
+}
+
+.stack-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+  padding: 12px;
+  background: #e0e7ff;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #3730a3;
+}
+
+.stack-info span {
+  font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+  .stack-visualization {
+    min-height: 150px;
+    padding: 15px;
+  }
+  
+  .stack-item {
+    padding: 12px 15px;
+  }
+  
+  .stack-info {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+}
